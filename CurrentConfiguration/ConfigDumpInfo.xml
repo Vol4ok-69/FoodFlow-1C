@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.7">
+	<ConfigVersions>
+		<Metadata name="Catalog.Блюда" id="8906e33c-9e50-4f01-89e1-fba7043e6049" configVersion="837dcd5497313041aa004aad9908fc6100000000">
+			<Metadata name="Catalog.Блюда.Attribute.Ресторан" id="0ce09f0d-caf4-43f0-8698-15bd45224283"/>
+			<Metadata name="Catalog.Блюда.Attribute.Цена" id="566ab236-903f-420b-ae2f-15838dea8bcf"/>
+			<Metadata name="Catalog.Блюда.Attribute.Изображение" id="cf036d91-66fa-4eca-a571-813ee8147450"/>
+			<Metadata name="Catalog.Блюда.Attribute.КатегорияБлюда" id="f05d520a-a400-4ad1-89b0-0e6fd6ca8e0e"/>
+		</Metadata>
+		<Metadata name="Catalog.Блюда.Form.ФормаЭлемента" id="58785d30-d386-4085-9039-97a59147c10c" configVersion="e2ebe5ceab7d364d99480d18dd92497c00000000"/>
+		<Metadata name="Catalog.Блюда.Form.ФормаЭлемента.Form" id="58785d30-d386-4085-9039-97a59147c10c.0" configVersion="9fec6d464b3233469bcbc18b54615d5300000000"/>
+		<Metadata name="Catalog.КатегорииБлюд" id="f9fb06d3-3336-439e-b266-3abeb83df351" configVersion="d951b8882dd2b04a83e02c68332a6d8200000000"/>
+		<Metadata name="Catalog.Клиенты" id="15dc3649-508f-4e1c-807e-2f53fdd7ebdd" configVersion="b95c04e050732c4ba2d231e2a12171f900000000">
+			<Metadata name="Catalog.Клиенты.Attribute.ОсновнойАдресДоставки" id="ee90271c-8cac-409b-9788-e8a2973c5724"/>
+			<Metadata name="Catalog.Клиенты.Attribute.Телефон" id="f9e66756-f4ae-4c44-b391-13dfb02a827b"/>
+		</Metadata>
+		<Metadata name="Catalog.Курьеры" id="ea3aebc8-7be0-42c6-bc50-d7142b10eda7" configVersion="9a90896a83dcf241ab5f506cf220c60d00000000">
+			<Metadata name="Catalog.Курьеры.Attribute.СтатусКурьера" id="2492cf46-3982-4e71-b67a-e5f203f768ab"/>
+			<Metadata name="Catalog.Курьеры.Attribute.Телефон" id="d2ce4909-86f4-4100-9138-19bf4b21673e"/>
+			<Metadata name="Catalog.Курьеры.Attribute.ТипТранспорта" id="e19966c4-d621-4786-8035-fe7d56c2a50d"/>
+		</Metadata>
+		<Metadata name="Catalog.Курьеры.Form.ФормаВыбора" id="cd765dd9-e5d6-471a-bd4c-716bb55ccb9d" configVersion="075980467ece14478fe9322d1eea954d00000000"/>
+		<Metadata name="Catalog.Курьеры.Form.ФормаВыбора.Form" id="cd765dd9-e5d6-471a-bd4c-716bb55ccb9d.0" configVersion="18290d91887ed447bafe704ef1c44d1b00000000"/>
+		<Metadata name="Catalog.Курьеры.Form.ФормаСписка" id="0b9f6d47-1db4-4cb8-88cb-1aee4735a251" configVersion="50de2e428c91194b9d0fdeb76ae0a1f500000000"/>
+		<Metadata name="Catalog.Курьеры.Form.ФормаСписка.Form" id="0b9f6d47-1db4-4cb8-88cb-1aee4735a251.0" configVersion="f79e5bf237282f438359542206b2cdea00000000"/>
+		<Metadata name="Catalog.Рестораны" id="de4cda49-8ca6-44da-89eb-7de49df3a754" configVersion="b815aaaac015fb4fa1cabdb537685d0100000000">
+			<Metadata name="Catalog.Рестораны.Attribute.Адрес" id="446d6e9e-c1b7-4070-a196-50b935657d18"/>
+			<Metadata name="Catalog.Рестораны.Attribute.МинимальнаяСуммаЗаказа" id="b52df922-1b7e-4ab8-9c7e-b448b547216f"/>
+			<Metadata name="Catalog.Рестораны.Attribute.ВремяНачалаРаботы" id="c74de0f2-d639-46e2-89ae-128cd782f900"/>
+			<Metadata name="Catalog.Рестораны.Attribute.Телефон" id="ceb3dd58-8338-449d-96e3-a6148ee44bfa"/>
+			<Metadata name="Catalog.Рестораны.Attribute.ВремяОкончанияРаботы" id="d9561ae9-74e1-4fde-be58-86858d288dd1"/>
+		</Metadata>
+		<Metadata name="Configuration.Конфигурация" id="04287b37-177d-44eb-976c-34c9d251b20a" configVersion="b2ed8ff9a0c00041996ccdd43ef5586c00000000"/>
+		<Metadata name="Document.Заказы" id="2b05ac23-34af-439e-a1dc-36d1a9f79e2a" configVersion="90825ea692484c4f8fbecb9574aaa4d700000000">
+			<Metadata name="Document.Заказы.TabularSection.СписокБлюд.Attribute.Сумма" id="1ea66dc2-50be-40e7-b983-797159b4d223"/>
+			<Metadata name="Document.Заказы.Attribute.Курьер" id="435297fa-60d5-47ad-9959-df2cadc3200b"/>
+			<Metadata name="Document.Заказы.Attribute.ИтоговаяСуммаЗаказа" id="62efb4cd-3337-4874-ba00-4c50c3bc3261"/>
+			<Metadata name="Document.Заказы.Attribute.ДлительностьЗаказа" id="71a8380a-35b4-4d2d-836a-287df5f2ce41"/>
+			<Metadata name="Document.Заказы.Attribute.ПлановоеВремяДоставки" id="7e976daa-8f91-450d-bdeb-f3efb693f779"/>
+			<Metadata name="Document.Заказы.TabularSection.СписокБлюд.Attribute.Количество" id="85720798-c65c-439f-96ee-18f2032a94b3"/>
+			<Metadata name="Document.Заказы.TabularSection.СписокБлюд.Attribute.Цена" id="a567481a-6168-415e-b88e-e3198dfcbb3e"/>
+			<Metadata name="Document.Заказы.Attribute.АдресДоставки" id="a727a875-2113-4c52-ba52-db0891962da4"/>
+			<Metadata name="Document.Заказы.TabularSection.СписокБлюд" id="ae33311a-67bf-4e87-98a8-c63f1a1d7b93"/>
+			<Metadata name="Document.Заказы.Attribute.Клиент" id="c116aedc-9b67-45c5-85c8-50a7e8fd907d"/>
+			<Metadata name="Document.Заказы.Attribute.СтатусЗаказа" id="d6dcda5c-9c73-4dba-8321-2cc6ca57b9c3"/>
+			<Metadata name="Document.Заказы.Attribute.ДатаИВремяСозданияЗаказа" id="e0310158-e452-45eb-b3b3-a4db3baef11a"/>
+			<Metadata name="Document.Заказы.Attribute.Ресторан" id="e6f92997-aa72-4860-9cd3-120ddc74e89e"/>
+			<Metadata name="Document.Заказы.Attribute.ФактическоеВремяДоставки" id="efa2fceb-812e-4a4b-8eae-d990b45df702"/>
+			<Metadata name="Document.Заказы.TabularSection.СписокБлюд.Attribute.Блюдо" id="fdca9c39-6882-4a68-ac3c-64055da44cdf"/>
+		</Metadata>
+		<Metadata name="Document.Заказы.Form.ФормаДокумента" id="91475017-3e8a-4555-bab0-8d0888bb2a52" configVersion="b001ef9dfea03a429bd16016c7c9805e00000000"/>
+		<Metadata name="Document.Заказы.Form.ФормаДокумента.Form" id="91475017-3e8a-4555-bab0-8d0888bb2a52.0" configVersion="4baa936d519a9c49a7190e7d57ee988500000000"/>
+		<Metadata name="Document.Заказы.Help" id="2b05ac23-34af-439e-a1dc-36d1a9f79e2a.1" configVersion="b22a2e0d5684d34ba93b747a827b875200000000"/>
+		<Metadata name="Document.Заказы.ManagerModule" id="2b05ac23-34af-439e-a1dc-36d1a9f79e2a.2" configVersion="b1ebeef36d1adc4ab68409609b8d280900000000"/>
+		<Metadata name="Document.Заказы.ObjectModule" id="2b05ac23-34af-439e-a1dc-36d1a9f79e2a.0" configVersion="e5353bc22c5d7a4ebc08755cde59f31100000000"/>
+		<Metadata name="Enum.СтатусыДоступностиКурьеров" id="7569beb3-0c7a-483b-bc86-7d50fa54c1ee" configVersion="c92c433005e7ca4d808cf657c763e47700000000">
+			<Metadata name="Enum.СтатусыДоступностиКурьеров.EnumValue.Занят" id="4ad2a80e-6e95-4e8e-a8f2-c19e4b0f7a9e"/>
+			<Metadata name="Enum.СтатусыДоступностиКурьеров.EnumValue.НеНаСмене" id="b5231355-2e19-4155-84ea-dfcf814e2cbf"/>
+			<Metadata name="Enum.СтатусыДоступностиКурьеров.EnumValue.Свободен" id="f233360b-86d2-4754-bf26-21c47b7659f5"/>
+		</Metadata>
+		<Metadata name="Enum.СтатусыЗаказа" id="76f77750-6c6f-4ae6-97a4-57167c58e42f" configVersion="0ca0ac5761848c4c92e481c1965a27b100000000">
+			<Metadata name="Enum.СтатусыЗаказа.EnumValue.Доставлен" id="1781931d-d459-4665-ab34-4e58c38798b9"/>
+			<Metadata name="Enum.СтатусыЗаказа.EnumValue.Готовится" id="871961e4-5b19-4f9b-ab16-8e0188130fbb"/>
+			<Metadata name="Enum.СтатусыЗаказа.EnumValue.ПереданКурьеру" id="a06bdcac-0ab1-4268-9007-1aef6f91ee40"/>
+			<Metadata name="Enum.СтатусыЗаказа.EnumValue.Отменен" id="b73c0544-5917-4a58-acdc-3b02f60ef497"/>
+			<Metadata name="Enum.СтатусыЗаказа.EnumValue.Новый" id="d64c3c1e-a279-4d50-9a1b-5f9593692459"/>
+		</Metadata>
+		<Metadata name="Enum.СтатусыЗаказа.ManagerModule" id="76f77750-6c6f-4ae6-97a4-57167c58e42f.0" configVersion="427a9cfad8b2d147985a0de58611507c00000000"/>
+		<Metadata name="Enum.ТипыТранспорта" id="994cbab0-3abb-40db-9a72-96eb0ebc2093" configVersion="f762cfcb6c8f4e4593e109bacc0fe5fa00000000">
+			<Metadata name="Enum.ТипыТранспорта.EnumValue.Автомобиль" id="08c84aae-5d74-4d3f-a786-c0c378a9ca54"/>
+			<Metadata name="Enum.ТипыТранспорта.EnumValue.Пеший" id="4e513f55-5620-4d61-bf35-806b4d4090df"/>
+			<Metadata name="Enum.ТипыТранспорта.EnumValue.Велосипед" id="5b19596b-7f04-42c6-9613-9f40938f6fe8"/>
+		</Metadata>
+		<Metadata name="Language.Русский" id="4d7581ec-d616-4da2-8926-151f61880f7a" configVersion="76504cc0fc4d744b828491afa7f258ae00000000"/>
+	</ConfigVersions>
+</ConfigDumpInfo>
