@@ -62,6 +62,7 @@
 						</InputField>
 						<InputField name="ДлительностьЗаказа" id="68">
 							<DataPath>Объект.ДлительностьЗаказа</DataPath>
+							<ReadOnly>true</ReadOnly>
 							<ContextMenu name="ДлительностьЗаказаКонтекстноеМеню" id="69"/>
 							<ExtendedTooltip name="ДлительностьЗаказаРасширеннаяПодсказка" id="70"/>
 						</InputField>
@@ -78,26 +79,14 @@
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ПраваяКолонкаРасширеннаяПодсказка" id="21"/>
 					<ChildItems>
-						<InputField name="ИтоговаяСуммаЗаказа" id="22">
-							<DataPath>Объект.ИтоговаяСуммаЗаказа</DataPath>
+						<InputField name="Клиент" id="11">
+							<DataPath>Объект.Клиент</DataPath>
 							<EditMode>EnterOnInput</EditMode>
-							<ContextMenu name="ИтоговаяСуммаЗаказаКонтекстноеМеню" id="23"/>
-							<ExtendedTooltip name="ИтоговаяСуммаЗаказаРасширеннаяПодсказка" id="24"/>
-						</InputField>
-						<InputField name="СтатусЗаказа" id="25">
-							<DataPath>Объект.СтатусЗаказа</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<ContextMenu name="СтатусЗаказаКонтекстноеМеню" id="26"/>
-							<ExtendedTooltip name="СтатусЗаказаРасширеннаяПодсказка" id="27"/>
+							<ContextMenu name="КлиентКонтекстноеМеню" id="12"/>
+							<ExtendedTooltip name="КлиентРасширеннаяПодсказка" id="13"/>
 							<Events>
-								<Event name="OnChange">СтатусЗаказаПриИзменении</Event>
+								<Event name="OnChange">КлиентПриИзменении</Event>
 							</Events>
-						</InputField>
-						<InputField name="Курьер" id="34">
-							<DataPath>Объект.Курьер</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<ContextMenu name="КурьерКонтекстноеМеню" id="35"/>
-							<ExtendedTooltip name="КурьерРасширеннаяПодсказка" id="36"/>
 						</InputField>
 						<InputField name="АдресДоставки" id="17">
 							<DataPath>Объект.АдресДоставки</DataPath>
@@ -114,14 +103,27 @@
 								<Event name="OnChange">РесторанПриИзменении</Event>
 							</Events>
 						</InputField>
-						<InputField name="Клиент" id="11">
-							<DataPath>Объект.Клиент</DataPath>
+						<InputField name="Курьер" id="34">
+							<DataPath>Объект.Курьер</DataPath>
 							<EditMode>EnterOnInput</EditMode>
-							<ContextMenu name="КлиентКонтекстноеМеню" id="12"/>
-							<ExtendedTooltip name="КлиентРасширеннаяПодсказка" id="13"/>
+							<ContextMenu name="КурьерКонтекстноеМеню" id="35"/>
+							<ExtendedTooltip name="КурьерРасширеннаяПодсказка" id="36"/>
+						</InputField>
+						<InputField name="СтатусЗаказа" id="25">
+							<DataPath>Объект.СтатусЗаказа</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СтатусЗаказаКонтекстноеМеню" id="26"/>
+							<ExtendedTooltip name="СтатусЗаказаРасширеннаяПодсказка" id="27"/>
 							<Events>
-								<Event name="OnChange">КлиентПриИзменении</Event>
+								<Event name="OnChange">СтатусЗаказаПриИзменении</Event>
 							</Events>
+						</InputField>
+						<InputField name="ИтоговаяСуммаЗаказа" id="22">
+							<DataPath>Объект.ИтоговаяСуммаЗаказа</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ИтоговаяСуммаЗаказаКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="ИтоговаяСуммаЗаказаРасширеннаяПодсказка" id="24"/>
 						</InputField>
 					</ChildItems>
 				</UsualGroup>
@@ -161,6 +163,9 @@
 				<ContextMenu name="СписокБлюдУправлениеПоискомКонтекстноеМеню" id="48"/>
 				<ExtendedTooltip name="СписокБлюдУправлениеПоискомРасширеннаяПодсказка" id="49"/>
 			</SearchControlAddition>
+			<Events>
+				<Event name="AfterDeleteRow">СписокБлюдПослеУдаления</Event>
+			</Events>
 			<ChildItems>
 				<LabelField name="СписокБлюдНомерСтроки" id="50">
 					<DataPath>Объект.СписокБлюд.LineNumber</DataPath>

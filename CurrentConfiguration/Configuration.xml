@@ -133,6 +133,7 @@
 		</Properties>
 		<ChildObjects>
 			<Language>Русский</Language>
+			<CommonModule>УправлениеЗаказами</CommonModule>
 			<Catalog>Рестораны</Catalog>
 			<Catalog>КатегорииБлюд</Catalog>
 			<Catalog>Блюда</Catalog>
