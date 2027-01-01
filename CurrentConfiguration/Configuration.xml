@@ -153,6 +153,7 @@
 			<Enum>ТипыТранспорта</Enum>
 			<Enum>СтатусыДоступностиКурьеров</Enum>
 			<Enum>СтатусыЗаказа</Enum>
+			<DataProcessor>АРМДиспетчера</DataProcessor>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>

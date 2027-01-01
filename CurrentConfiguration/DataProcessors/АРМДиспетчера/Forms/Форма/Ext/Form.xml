@@ -1,0 +1,524 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.7">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаНазначитьКурьера" id="1">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.НазначитьКурьера</CommandName>
+				<ExtendedTooltip name="ФормаНазначитьКурьераРасширеннаяПодсказка" id="2"/>
+			</Button>
+			<Button name="ФормаОбновить" id="3">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Обновить</CommandName>
+				<ExtendedTooltip name="ФормаОбновитьРасширеннаяПодсказка" id="4"/>
+			</Button>
+			<Button name="ФормаСброситьФильтры" id="5">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СброситьФильтры</CommandName>
+				<ExtendedTooltip name="ФормаСброситьФильтрыРасширеннаяПодсказка" id="6"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаФильтры" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фильтры</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаФильтрыРасширеннаяПодсказка" id="11"/>
+			<ChildItems>
+				<InputField name="ОтборРесторан" id="12">
+					<DataPath>ОтборРесторан</DataPath>
+					<ClearButton>true</ClearButton>
+					<ContextMenu name="ОтборРесторанКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="ОтборРесторанРасширеннаяПодсказка" id="14"/>
+					<Events>
+						<Event name="OnChange">ОтборПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ОтборСтатусЗаказа" id="15">
+					<DataPath>ОтборСтатусЗаказа</DataPath>
+					<ClearButton>true</ClearButton>
+					<ContextMenu name="ОтборСтатусЗаказаКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="ОтборСтатусЗаказаРасширеннаяПодсказка" id="17"/>
+					<Events>
+						<Event name="OnChange">ОтборПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ОтборКурьер" id="18">
+					<DataPath>ОтборКурьер</DataPath>
+					<ClearButton>true</ClearButton>
+					<ContextMenu name="ОтборКурьерКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="ОтборКурьерРасширеннаяПодсказка" id="20"/>
+					<Events>
+						<Event name="OnChange">ОтборПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаТаблицы" id="30">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заказы и курьеры</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаТаблицыРасширеннаяПодсказка" id="31"/>
+			<ChildItems>
+				<Table name="АктивныеЗаказы" id="40">
+					<Representation>List</Representation>
+					<TitleLocation>Top</TitleLocation>
+					<ReadOnly>true</ReadOnly>
+					<RowFilter xsi:nil="true"/>
+					<DataPath>АктивныеЗаказы</DataPath>
+					<ContextMenu name="АктивныеЗаказыКонтекстноеМеню" id="41"/>
+					<AutoCommandBar name="АктивныеЗаказыКоманднаяПанель" id="42">
+						<Autofill>false</Autofill>
+					</AutoCommandBar>
+					<ExtendedTooltip name="АктивныеЗаказыРасширеннаяПодсказка" id="43"/>
+					<SearchStringAddition name="АктивныеЗаказыСтрокаПоиска" id="44">
+						<AdditionSource>
+							<Item>АктивныеЗаказы</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="АктивныеЗаказыСтрокаПоискаКонтекстноеМеню" id="45"/>
+						<ExtendedTooltip name="АктивныеЗаказыСтрокаПоискаРасширеннаяПодсказка" id="46"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="АктивныеЗаказыСостояниеПросмотра" id="47">
+						<AdditionSource>
+							<Item>АктивныеЗаказы</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="АктивныеЗаказыСостояниеПросмотраКонтекстноеМеню" id="48"/>
+						<ExtendedTooltip name="АктивныеЗаказыСостояниеПросмотраРасширеннаяПодсказка" id="49"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="АктивныеЗаказыУправлениеПоиском" id="50">
+						<AdditionSource>
+							<Item>АктивныеЗаказы</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="АктивныеЗаказыУправлениеПоискомКонтекстноеМеню" id="51"/>
+						<ExtendedTooltip name="АктивныеЗаказыУправлениеПоискомРасширеннаяПодсказка" id="52"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<LabelField name="АктивныеЗаказыЗаказ" id="60">
+							<DataPath>АктивныеЗаказы.Заказ</DataPath>
+							<ContextMenu name="АктивныеЗаказыЗаказКонтекстноеМеню" id="61"/>
+							<ExtendedTooltip name="АктивныеЗаказыЗаказРасширеннаяПодсказка" id="62"/>
+						</LabelField>
+						<LabelField name="АктивныеЗаказыДатаИВремяСозданияЗаказа" id="63">
+							<DataPath>АктивныеЗаказы.ДатаИВремяСозданияЗаказа</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Создан</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="АктивныеЗаказыДатаИВремяСозданияЗаказаКонтекстноеМеню" id="64"/>
+							<ExtendedTooltip name="АктивныеЗаказыДатаИВремяСозданияЗаказаРасширеннаяПодсказка" id="65"/>
+						</LabelField>
+						<LabelField name="АктивныеЗаказыРесторан" id="66">
+							<DataPath>АктивныеЗаказы.Ресторан</DataPath>
+							<ContextMenu name="АктивныеЗаказыРесторанКонтекстноеМеню" id="67"/>
+							<ExtendedTooltip name="АктивныеЗаказыРесторанРасширеннаяПодсказка" id="68"/>
+						</LabelField>
+						<LabelField name="АктивныеЗаказыКлиент" id="69">
+							<DataPath>АктивныеЗаказы.Клиент</DataPath>
+							<ContextMenu name="АктивныеЗаказыКлиентКонтекстноеМеню" id="70"/>
+							<ExtendedTooltip name="АктивныеЗаказыКлиентРасширеннаяПодсказка" id="71"/>
+						</LabelField>
+						<LabelField name="АктивныеЗаказыАдресДоставки" id="72">
+							<DataPath>АктивныеЗаказы.АдресДоставки</DataPath>
+							<ContextMenu name="АктивныеЗаказыАдресДоставкиКонтекстноеМеню" id="73"/>
+							<ExtendedTooltip name="АктивныеЗаказыАдресДоставкиРасширеннаяПодсказка" id="74"/>
+						</LabelField>
+						<LabelField name="АктивныеЗаказыСтатусЗаказа" id="75">
+							<DataPath>АктивныеЗаказы.СтатусЗаказа</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Статус</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="АктивныеЗаказыСтатусЗаказаКонтекстноеМеню" id="76"/>
+							<ExtendedTooltip name="АктивныеЗаказыСтатусЗаказаРасширеннаяПодсказка" id="77"/>
+						</LabelField>
+						<LabelField name="АктивныеЗаказыКурьер" id="78">
+							<DataPath>АктивныеЗаказы.Курьер</DataPath>
+							<ContextMenu name="АктивныеЗаказыКурьерКонтекстноеМеню" id="79"/>
+							<ExtendedTooltip name="АктивныеЗаказыКурьерРасширеннаяПодсказка" id="80"/>
+						</LabelField>
+						<LabelField name="АктивныеЗаказыИтоговаяСуммаЗаказа" id="81">
+							<DataPath>АктивныеЗаказы.ИтоговаяСуммаЗаказа</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сумма</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="АктивныеЗаказыИтоговаяСуммаЗаказаКонтекстноеМеню" id="82"/>
+							<ExtendedTooltip name="АктивныеЗаказыИтоговаяСуммаЗаказаРасширеннаяПодсказка" id="83"/>
+						</LabelField>
+					</ChildItems>
+				</Table>
+				<Table name="Курьеры" id="100">
+					<Representation>List</Representation>
+					<TitleLocation>Top</TitleLocation>
+					<ReadOnly>true</ReadOnly>
+					<RowFilter xsi:nil="true"/>
+					<DataPath>Курьеры</DataPath>
+					<ContextMenu name="КурьерыКонтекстноеМеню" id="101"/>
+					<AutoCommandBar name="КурьерыКоманднаяПанель" id="102">
+						<Autofill>false</Autofill>
+					</AutoCommandBar>
+					<ExtendedTooltip name="КурьерыРасширеннаяПодсказка" id="103"/>
+					<SearchStringAddition name="КурьерыСтрокаПоиска" id="104">
+						<AdditionSource>
+							<Item>Курьеры</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="КурьерыСтрокаПоискаКонтекстноеМеню" id="105"/>
+						<ExtendedTooltip name="КурьерыСтрокаПоискаРасширеннаяПодсказка" id="106"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="КурьерыСостояниеПросмотра" id="107">
+						<AdditionSource>
+							<Item>Курьеры</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="КурьерыСостояниеПросмотраКонтекстноеМеню" id="108"/>
+						<ExtendedTooltip name="КурьерыСостояниеПросмотраРасширеннаяПодсказка" id="109"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="КурьерыУправлениеПоиском" id="110">
+						<AdditionSource>
+							<Item>Курьеры</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="КурьерыУправлениеПоискомКонтекстноеМеню" id="111"/>
+						<ExtendedTooltip name="КурьерыУправлениеПоискомРасширеннаяПодсказка" id="112"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<LabelField name="КурьерыКурьер" id="120">
+							<DataPath>Курьеры.Курьер</DataPath>
+							<ContextMenu name="КурьерыКурьерКонтекстноеМеню" id="121"/>
+							<ExtendedTooltip name="КурьерыКурьерРасширеннаяПодсказка" id="122"/>
+						</LabelField>
+						<LabelField name="КурьерыСтатусКурьера" id="123">
+							<DataPath>Курьеры.СтатусКурьера</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Статус</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="КурьерыСтатусКурьераКонтекстноеМеню" id="124"/>
+							<ExtendedTooltip name="КурьерыСтатусКурьераРасширеннаяПодсказка" id="125"/>
+						</LabelField>
+						<LabelField name="КурьерыТипТранспорта" id="126">
+							<DataPath>Курьеры.ТипТранспорта</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Транспорт</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="КурьерыТипТранспортаКонтекстноеМеню" id="127"/>
+							<ExtendedTooltip name="КурьерыТипТранспортаРасширеннаяПодсказка" id="128"/>
+						</LabelField>
+						<LabelField name="КурьерыЗаказовВОчереди" id="129">
+							<DataPath>Курьеры.ЗаказовВОчереди</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Заказов в очереди</v8:content>
+								</v8:item>
+							</Title>
+							<Format>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ЧН=0</v8:content>
+								</v8:item>
+							</Format>
+							<ContextMenu name="КурьерыЗаказовВОчередиКонтекстноеМеню" id="130"/>
+							<ExtendedTooltip name="КурьерыЗаказовВОчередиРасширеннаяПодсказка" id="131"/>
+						</LabelField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.АРМДиспетчера</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ОтборРесторан" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ресторан</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Рестораны</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтборСтатусЗаказа" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус заказа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.СтатусыЗаказа</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтборКурьер" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Курьер</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Курьеры</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АктивныеЗаказы" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Активные заказы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Заказ" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заказ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.Заказы</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ДатаИВремяСозданияЗаказа" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата и время создания заказа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Ресторан" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ресторан</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Рестораны</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Клиент" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Клиент</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Клиенты</v8:Type>
+					</Type>
+				</Column>
+				<Column name="АдресДоставки" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Адрес доставки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>150</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СтатусЗаказа" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус заказа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.СтатусыЗаказа</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Курьер" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Курьер</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Курьеры</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ИтоговаяСуммаЗаказа" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Итоговая сумма заказа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="Курьеры" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Курьеры</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Курьер" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Курьер</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Курьеры</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СтатусКурьера" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус курьера</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.СтатусыДоступностиКурьеров</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ТипТранспорта" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип транспорта</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ТипыТранспорта</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЗаказовВОчереди" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заказов в очереди</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="НазначитьКурьера" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Назначить курьера</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Назначить выбранного курьера на выбранный заказ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>НазначитьКурьера</Action>
+		</Command>
+		<Command name="Обновить" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить списки заказов и курьеров</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Обновить</Action>
+		</Command>
+		<Command name="СброситьФильтры" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сбросить фильтры</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить все фильтры и обновить списки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СброситьФильтры</Action>
+		</Command>
+	</Commands>
+</Form>
