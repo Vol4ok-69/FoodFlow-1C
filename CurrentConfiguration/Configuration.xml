@@ -163,6 +163,7 @@
 			<Report>АнализВремениДоставки</Report>
 			<Report>СравнениеПериодовПоРесторанам</Report>
 			<DataProcessor>АРМДиспетчера</DataProcessor>
+			<DataProcessor>ГенераторТестовыхДанных</DataProcessor>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>
