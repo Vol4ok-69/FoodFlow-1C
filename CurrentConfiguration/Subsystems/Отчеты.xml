@@ -14,7 +14,12 @@
 			<IncludeInCommandInterface>true</IncludeInCommandInterface>
 			<Explanation/>
 			<Picture/>
-			<Content/>
+			<Content>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.ОтчетПоЗаказамЗаПериод</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.ОтчетПоРесторанам</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.ОтчетПоКурьерам</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.ПопулярностьБлюд</xr:Item>
+			</Content>
 		</Properties>
 		<ChildObjects/>
 	</Subsystem>

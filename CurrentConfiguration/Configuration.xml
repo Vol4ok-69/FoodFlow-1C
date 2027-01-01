@@ -153,6 +153,10 @@
 			<Enum>ТипыТранспорта</Enum>
 			<Enum>СтатусыДоступностиКурьеров</Enum>
 			<Enum>СтатусыЗаказа</Enum>
+			<Report>ОтчетПоЗаказамЗаПериод</Report>
+			<Report>ОтчетПоРесторанам</Report>
+			<Report>ОтчетПоКурьерам</Report>
+			<Report>ПопулярностьБлюд</Report>
 			<DataProcessor>АРМДиспетчера</DataProcessor>
 		</ChildObjects>
 	</Configuration>
