@@ -70,13 +70,13 @@
 			</SearchControlAddition>
 			<ChildItems>
 				<LabelField name="Наименование" id="16">
-					<DataPath>Список.Description</DataPath>
+					<DataPath>Список.Наименование</DataPath>
 					<DefaultItem>true</DefaultItem>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="17"/>
 					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="18"/>
 				</LabelField>
 				<LabelField name="Код" id="19">
-					<DataPath>Список.Code</DataPath>
+					<DataPath>Список.Код</DataPath>
 					<ContextMenu name="КодКонтекстноеМеню" id="20"/>
 					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="21"/>
 				</LabelField>
@@ -95,6 +95,23 @@
 					<ContextMenu name="СтатусКурьераКонтекстноеМеню" id="29"/>
 					<ExtendedTooltip name="СтатусКурьераРасширеннаяПодсказка" id="30"/>
 				</LabelField>
+				<LabelField name="ЗаказовВОчереди" id="31">
+					<DataPath>Список.ЗаказовВОчереди</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заказов в очереди</v8:content>
+						</v8:item>
+					</Title>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЧН=0</v8:content>
+						</v8:item>
+					</Format>
+					<ContextMenu name="ЗаказовВОчередиКонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="ЗаказовВОчередиРасширеннаяПодсказка" id="33"/>
+				</LabelField>
 			</ChildItems>
 		</Table>
 	</ChildItems>
@@ -105,8 +122,40 @@
 			</Type>
 			<MainAttribute>true</MainAttribute>
 			<Settings xsi:type="DynamicList">
-				<ManualQuery>false</ManualQuery>
-				<DynamicDataRead>true</DynamicDataRead>
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+    Курьеры.Ссылка КАК Ссылка,
+    Курьеры.ПометкаУдаления КАК ПометкаУдаления,
+    Курьеры.Предопределенный КАК Предопределенный,
+    Курьеры.Код КАК Код,
+    Курьеры.Наименование КАК Наименование,
+    Курьеры.Телефон КАК Телефон,
+    Курьеры.ТипТранспорта КАК ТипТранспорта,
+    Курьеры.СтатусКурьера КАК СтатусКурьера,
+    СУММА(ВЫБОР
+            КОГДА Заказы.Ссылка ЕСТЬ NULL
+                ТОГДА 0
+            ИНАЧЕ 1
+        КОНЕЦ) КАК ЗаказовВОчереди
+ИЗ
+    Справочник.Курьеры КАК Курьеры
+        ЛЕВОЕ СОЕДИНЕНИЕ Документ.Заказы КАК Заказы
+        ПО (Заказы.Курьер = Курьеры.Ссылка)
+            И (НЕ Заказы.ПометкаУдаления)
+            И (Заказы.СтатусЗаказа В (
+                ЗНАЧЕНИЕ(Перечисление.СтатусыЗаказа.Новый),
+                ЗНАЧЕНИЕ(Перечисление.СтатусыЗаказа.Готовится),
+                ЗНАЧЕНИЕ(Перечисление.СтатусыЗаказа.ПереданКурьеру)))
+СГРУППИРОВАТЬ ПО
+    Курьеры.Ссылка,
+    Курьеры.ПометкаУдаления,
+    Курьеры.Предопределенный,
+    Курьеры.Код,
+    Курьеры.Наименование,
+    Курьеры.Телефон,
+    Курьеры.ТипТранспорта,
+    Курьеры.СтатусКурьера</QueryText>
 				<MainTable>Catalog.Курьеры</MainTable>
 				<ListSettings>
 					<dcsset:filter>

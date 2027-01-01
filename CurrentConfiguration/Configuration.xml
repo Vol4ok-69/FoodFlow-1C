@@ -29,7 +29,12 @@
 		</InternalInfo>
 		<Properties>
 			<Name>Конфигурация</Name>
-			<Synonym/>
+			<Synonym>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>FoodFlow 1C — Сервис доставки еды</v8:content>
+				</v8:item>
+			</Synonym>
 			<Comment/>
 			<NamePrefix/>
 			<ConfigurationExtensionCompatibilityMode>Version8_3_13</ConfigurationExtensionCompatibilityMode>
@@ -133,6 +138,11 @@
 		</Properties>
 		<ChildObjects>
 			<Language>Русский</Language>
+			<Subsystem>Заказы</Subsystem>
+			<Subsystem>Рестораны</Subsystem>
+			<Subsystem>Меню</Subsystem>
+			<Subsystem>Курьеры</Subsystem>
+			<Subsystem>Отчеты</Subsystem>
 			<CommonModule>УправлениеЗаказами</CommonModule>
 			<Catalog>Рестораны</Catalog>
 			<Catalog>КатегорииБлюд</Catalog>
