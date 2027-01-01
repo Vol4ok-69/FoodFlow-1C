@@ -143,6 +143,9 @@
 			<Subsystem>Меню</Subsystem>
 			<Subsystem>Курьеры</Subsystem>
 			<Subsystem>Отчеты</Subsystem>
+			<Role>Администратор</Role>
+			<Role>Менеджер</Role>
+			<Role>Диспетчер</Role>
 			<CommonModule>УправлениеЗаказами</CommonModule>
 			<Catalog>Рестораны</Catalog>
 			<Catalog>КатегорииБлюд</Catalog>
