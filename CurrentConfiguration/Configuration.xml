@@ -160,6 +160,8 @@
 			<Report>ОтчетПоРесторанам</Report>
 			<Report>ОтчетПоКурьерам</Report>
 			<Report>ПопулярностьБлюд</Report>
+			<Report>АнализВремениДоставки</Report>
+			<Report>СравнениеПериодовПоРесторанам</Report>
 			<DataProcessor>АРМДиспетчера</DataProcessor>
 		</ChildObjects>
 	</Configuration>
