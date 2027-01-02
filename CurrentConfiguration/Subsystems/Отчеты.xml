@@ -21,6 +21,7 @@
 				<xr:Item xsi:type="xr:MDObjectRef">Report.ПопулярностьБлюд</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Report.АнализВремениДоставки</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Report.СравнениеПериодовПоРесторанам</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.ПланПотребностиИнгредиентов</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.ДашбордРуководителя</xr:Item>
 			</Content>
 		</Properties>

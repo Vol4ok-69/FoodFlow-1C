@@ -173,6 +173,7 @@
 			<Report>ПопулярностьБлюд</Report>
 			<Report>АнализВремениДоставки</Report>
 			<Report>СравнениеПериодовПоРесторанам</Report>
+			<Report>ПланПотребностиИнгредиентов</Report>
 			<DataProcessor>АРМДиспетчера</DataProcessor>
 			<DataProcessor>ГенераторТестовыхДанных</DataProcessor>
 			<DataProcessor>ДашбордРуководителя</DataProcessor>

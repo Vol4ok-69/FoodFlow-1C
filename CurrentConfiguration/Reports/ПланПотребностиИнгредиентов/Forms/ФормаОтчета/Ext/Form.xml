@@ -1,0 +1,310 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.7">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаСформировать" id="1">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.Сформировать</CommandName>
+				<ExtendedTooltip name="ФормаСформироватьРасширеннаяПодсказка" id="2"/>
+			</Button>
+			<Button name="ФормаЗаполнитьПоАктивномуМеню" id="3">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ЗаполнитьПоАктивномуМеню</CommandName>
+				<ExtendedTooltip name="ФормаЗаполнитьПоАктивномуМенюРасширеннаяПодсказка" id="4"/>
+			</Button>
+			<Button name="ФормаОчиститьПлан" id="5">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОчиститьПлан</CommandName>
+				<ExtendedTooltip name="ФормаОчиститьПланРасширеннаяПодсказка" id="6"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаПараметры" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Параметры</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПараметрыРасширеннаяПодсказка" id="11"/>
+			<ChildItems>
+				<RadioButtonField name="РежимРасчета" id="12">
+					<DataPath>РежимРасчета</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<RadioButtonType>Tumbler</RadioButtonType>
+					<ContextMenu name="РежимРасчетаКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="РежимРасчетаРасширеннаяПодсказка" id="14"/>
+					<Events>
+						<Event name="OnChange">РежимРасчетаПриИзменении</Event>
+					</Events>
+				</RadioButtonField>
+				<InputField name="ДатаНачала" id="15">
+					<DataPath>ДатаНачала</DataPath>
+					<Width>12</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="ДатаНачалаКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="ДатаНачалаРасширеннаяПодсказка" id="17"/>
+				</InputField>
+				<InputField name="ДатаОкончания" id="18">
+					<DataPath>ДатаОкончания</DataPath>
+					<Width>12</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="ДатаОкончанияКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="ДатаОкончанияРасширеннаяПодсказка" id="20"/>
+				</InputField>
+				<InputField name="ОтборРесторан" id="21">
+					<DataPath>ОтборРесторан</DataPath>
+					<Width>22</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ClearButton>true</ClearButton>
+					<ContextMenu name="ОтборРесторанКонтекстноеМеню" id="22"/>
+					<ExtendedTooltip name="ОтборРесторанРасширеннаяПодсказка" id="23"/>
+					<Events>
+						<Event name="OnChange">ОтборРесторанПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаПлановыеПорции" id="30">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Плановое количество порций по блюдам</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Representation>StrongSeparation</Representation>
+			<ShowTitle>true</ShowTitle>
+			<ExtendedTooltip name="ГруппаПлановыеПорцииРасширеннаяПодсказка" id="31"/>
+			<ChildItems>
+				<Table name="ПлановыеПорции" id="32">
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<HeightInTableRows>6</HeightInTableRows>
+					<DataPath>ПлановыеПорции</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ПлановыеПорцииКонтекстноеМеню" id="33"/>
+					<AutoCommandBar name="ПлановыеПорцииКоманднаяПанель" id="34"/>
+					<ExtendedTooltip name="ПлановыеПорцииРасширеннаяПодсказка" id="35"/>
+					<SearchStringAddition name="ПлановыеПорцииСтрокаПоиска" id="36">
+						<AdditionSource>
+							<Item>ПлановыеПорции</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ПлановыеПорцииСтрокаПоискаКонтекстноеМеню" id="37"/>
+						<ExtendedTooltip name="ПлановыеПорцииСтрокаПоискаРасширеннаяПодсказка" id="38"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ПлановыеПорцииСостояниеПросмотра" id="39">
+						<AdditionSource>
+							<Item>ПлановыеПорции</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ПлановыеПорцииСостояниеПросмотраКонтекстноеМеню" id="40"/>
+						<ExtendedTooltip name="ПлановыеПорцииСостояниеПросмотраРасширеннаяПодсказка" id="41"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ПлановыеПорцииУправлениеПоиском" id="42">
+						<AdditionSource>
+							<Item>ПлановыеПорции</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ПлановыеПорцииУправлениеПоискомКонтекстноеМеню" id="43"/>
+						<ExtendedTooltip name="ПлановыеПорцииУправлениеПоискомРасширеннаяПодсказка" id="44"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<InputField name="ПлановыеПорцииБлюдо" id="48">
+							<DataPath>ПлановыеПорции.Блюдо</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ПлановыеПорцииБлюдоКонтекстноеМеню" id="49"/>
+							<ExtendedTooltip name="ПлановыеПорцииБлюдоРасширеннаяПодсказка" id="50"/>
+						</InputField>
+						<InputField name="ПлановыеПорцииКоличествоПорций" id="51">
+							<DataPath>ПлановыеПорции.КоличествоПорций</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ПлановыеПорцииКоличествоПорцийКонтекстноеМеню" id="52"/>
+							<ExtendedTooltip name="ПлановыеПорцииКоличествоПорцийРасширеннаяПодсказка" id="53"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<SpreadSheetDocumentField name="Результат" id="60">
+			<DataPath>Результат</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<TitleLocation>None</TitleLocation>
+			<VerticalStretch>true</VerticalStretch>
+			<HorizontalStretch>true</HorizontalStretch>
+			<ContextMenu name="РезультатКонтекстноеМеню" id="61"/>
+			<ExtendedTooltip name="РезультатРасширеннаяПодсказка" id="62"/>
+		</SpreadSheetDocumentField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Отчет" id="1">
+			<Type>
+				<v8:Type>cfg:ReportObject.ПланПотребностиИнгредиентов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="РежимРасчета" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Режим расчёта</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>20</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДатаНачала" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата начала</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДатаОкончания" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата окончания</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтборРесторан" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ресторан</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Рестораны</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПлановыеПорции" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Плановые порции</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Блюдо" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Блюдо</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Блюда</v8:Type>
+					</Type>
+				</Column>
+				<Column name="КоличествоПорций" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество порций</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="Результат" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Результат</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>mxl:SpreadsheetDocument</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Сформировать" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Рассчитать потребность ингредиентов по выбранному режиму</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Сформировать</Action>
+		</Command>
+		<Command name="ЗаполнитьПоАктивномуМеню" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить по активному меню</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить таблицу плановых порций из активного меню или справочника блюд</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьПоАктивномуМеню</Action>
+		</Command>
+		<Command name="ОчиститьПлан" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить план</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить таблицу плановых порций</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОчиститьПлан</Action>
+		</Command>
+	</Commands>
+</Form>
