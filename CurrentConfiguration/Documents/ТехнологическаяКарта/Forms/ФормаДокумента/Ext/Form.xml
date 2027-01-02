@@ -1,0 +1,337 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.7">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<ChildItems>
+		<UsualGroup name="ГруппаШапка" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Основные сведения</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаШапкаЛево" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Карточка</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаШапкаЛевоРасширеннаяПодсказка" id="4"/>
+					<ChildItems>
+						<InputField name="Номер" id="5">
+							<DataPath>Объект.Number</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НомерКонтекстноеМеню" id="6"/>
+							<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="7"/>
+						</InputField>
+						<InputField name="Дата" id="8">
+							<DataPath>Объект.Date</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаКонтекстноеМеню" id="9"/>
+							<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="10"/>
+						</InputField>
+						<InputField name="Блюдо" id="11">
+							<DataPath>Объект.Блюдо</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="БлюдоКонтекстноеМеню" id="12"/>
+							<ExtendedTooltip name="БлюдоРасширеннаяПодсказка" id="13"/>
+						</InputField>
+						<InputField name="Версия" id="14">
+							<DataPath>Объект.Версия</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ВерсияКонтекстноеМеню" id="15"/>
+							<ExtendedTooltip name="ВерсияРасширеннаяПодсказка" id="16"/>
+						</InputField>
+						<InputField name="Статус" id="17">
+							<DataPath>Объект.Статус</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СтатусКонтекстноеМеню" id="18"/>
+							<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="19"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаШапкаПраво" id="20">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Параметры порции</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаШапкаПравоРасширеннаяПодсказка" id="21"/>
+					<ChildItems>
+						<InputField name="ВыходБлюдаГрМл" id="22">
+							<DataPath>Объект.ВыходБлюдаГрМл</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ВыходБлюдаГрМлКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="ВыходБлюдаГрМлРасширеннаяПодсказка" id="24"/>
+						</InputField>
+						<InputField name="ЦелевойРазмерПорции" id="25">
+							<DataPath>Объект.ЦелевойРазмерПорции</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ЦелевойРазмерПорцииКонтекстноеМеню" id="26"/>
+							<ExtendedTooltip name="ЦелевойРазмерПорцииРасширеннаяПодсказка" id="27"/>
+						</InputField>
+						<InputField name="ДлительностьПриготовленияМин" id="28">
+							<DataPath>Объект.ДлительностьПриготовленияМин</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДлительностьПриготовленияМинКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="ДлительностьПриготовленияМинРасширеннаяПодсказка" id="30"/>
+						</InputField>
+						<InputField name="СебестоимостьПорции" id="31">
+							<DataPath>Объект.СебестоимостьПорции</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СебестоимостьПорцииКонтекстноеМеню" id="32"/>
+							<ExtendedTooltip name="СебестоимостьПорцииРасширеннаяПодсказка" id="33"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="ГруппаСтраницы" id="40">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="41"/>
+			<ChildItems>
+				<Page name="СтраницаСостав" id="42">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Состав</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="СтраницаСоставРасширеннаяПодсказка" id="43"/>
+					<ChildItems>
+						<Table name="Состав" id="44">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.Состав</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СоставКонтекстноеМеню" id="45"/>
+							<AutoCommandBar name="СоставКоманднаяПанель" id="46"/>
+							<ExtendedTooltip name="СоставРасширеннаяПодсказка" id="47"/>
+							<SearchStringAddition name="СоставСтрокаПоиска" id="48">
+								<AdditionSource>
+									<Item>Состав</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СоставСтрокаПоискаКонтекстноеМеню" id="49"/>
+								<ExtendedTooltip name="СоставСтрокаПоискаРасширеннаяПодсказка" id="50"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СоставСостояниеПросмотра" id="51">
+								<AdditionSource>
+									<Item>Состав</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СоставСостояниеПросмотраКонтекстноеМеню" id="52"/>
+								<ExtendedTooltip name="СоставСостояниеПросмотраРасширеннаяПодсказка" id="53"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СоставУправлениеПоиском" id="54">
+								<AdditionSource>
+									<Item>Состав</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СоставУправлениеПоискомКонтекстноеМеню" id="55"/>
+								<ExtendedTooltip name="СоставУправлениеПоискомРасширеннаяПодсказка" id="56"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="AfterDeleteRow">СоставПослеУдаления</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="СоставНомерСтроки" id="57">
+									<DataPath>Объект.Состав.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СоставНомерСтрокиКонтекстноеМеню" id="58"/>
+									<ExtendedTooltip name="СоставНомерСтрокиРасширеннаяПодсказка" id="59"/>
+								</LabelField>
+								<InputField name="СоставИнгредиент" id="60">
+									<DataPath>Объект.Состав.Ингредиент</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СоставИнгредиентКонтекстноеМеню" id="61"/>
+									<ExtendedTooltip name="СоставИнгредиентРасширеннаяПодсказка" id="62"/>
+									<Events>
+										<Event name="OnChange">СоставИнгредиентПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="СоставКоличество" id="63">
+									<DataPath>Объект.Состав.Количество</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СоставКоличествоКонтекстноеМеню" id="64"/>
+									<ExtendedTooltip name="СоставКоличествоРасширеннаяПодсказка" id="65"/>
+									<Events>
+										<Event name="OnChange">СоставКоличествоПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="СоставЕдиницаИзмерения" id="66">
+									<DataPath>Объект.Состав.ЕдиницаИзмерения</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СоставЕдиницаИзмеренияКонтекстноеМеню" id="67"/>
+									<ExtendedTooltip name="СоставЕдиницаИзмеренияРасширеннаяПодсказка" id="68"/>
+									<Events>
+										<Event name="OnChange">СоставЕдиницаИзмеренияПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="СоставКоэффициентПотерь" id="69">
+									<DataPath>Объект.Состав.КоэффициентПотерь</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СоставКоэффициентПотерьКонтекстноеМеню" id="70"/>
+									<ExtendedTooltip name="СоставКоэффициентПотерьРасширеннаяПодсказка" id="71"/>
+									<Events>
+										<Event name="OnChange">СоставКоэффициентПотерьПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="СоставСтоимостьСтроки" id="72">
+									<DataPath>Объект.Состав.СтоимостьСтроки</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СоставСтоимостьСтрокиКонтекстноеМеню" id="73"/>
+									<ExtendedTooltip name="СоставСтоимостьСтрокиРасширеннаяПодсказка" id="74"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаТехпроцесс" id="80">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Техпроцесс</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="СтраницаТехпроцессРасширеннаяПодсказка" id="81"/>
+					<ChildItems>
+						<Table name="Техпроцесс" id="82">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.Техпроцесс</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ТехпроцессКонтекстноеМеню" id="83"/>
+							<AutoCommandBar name="ТехпроцессКоманднаяПанель" id="84"/>
+							<ExtendedTooltip name="ТехпроцессРасширеннаяПодсказка" id="85"/>
+							<SearchStringAddition name="ТехпроцессСтрокаПоиска" id="86">
+								<AdditionSource>
+									<Item>Техпроцесс</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТехпроцессСтрокаПоискаКонтекстноеМеню" id="87"/>
+								<ExtendedTooltip name="ТехпроцессСтрокаПоискаРасширеннаяПодсказка" id="88"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ТехпроцессСостояниеПросмотра" id="89">
+								<AdditionSource>
+									<Item>Техпроцесс</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТехпроцессСостояниеПросмотраКонтекстноеМеню" id="90"/>
+								<ExtendedTooltip name="ТехпроцессСостояниеПросмотраРасширеннаяПодсказка" id="91"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ТехпроцессУправлениеПоиском" id="92">
+								<AdditionSource>
+									<Item>Техпроцесс</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ТехпроцессУправлениеПоискомКонтекстноеМеню" id="93"/>
+								<ExtendedTooltip name="ТехпроцессУправлениеПоискомРасширеннаяПодсказка" id="94"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="OnStartEdit">ТехпроцессПриНачалеРедактирования</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="ТехпроцессНомерСтроки" id="95">
+									<DataPath>Объект.Техпроцесс.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ТехпроцессНомерСтрокиКонтекстноеМеню" id="96"/>
+									<ExtendedTooltip name="ТехпроцессНомерСтрокиРасширеннаяПодсказка" id="97"/>
+								</LabelField>
+								<InputField name="ТехпроцессПорядок" id="98">
+									<DataPath>Объект.Техпроцесс.Порядок</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ТехпроцессПорядокКонтекстноеМеню" id="99"/>
+									<ExtendedTooltip name="ТехпроцессПорядокРасширеннаяПодсказка" id="100"/>
+								</InputField>
+								<InputField name="ТехпроцессОписаниеШага" id="101">
+									<DataPath>Объект.Техпроцесс.ОписаниеШага</DataPath>
+									<MultiLine>true</MultiLine>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ТехпроцессОписаниеШагаКонтекстноеМеню" id="102"/>
+									<ExtendedTooltip name="ТехпроцессОписаниеШагаРасширеннаяПодсказка" id="103"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаОборудованиеИУсловия" id="110">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Оборудование и условия</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="СтраницаОборудованиеИУсловияРасширеннаяПодсказка" id="111"/>
+					<ChildItems>
+						<InputField name="ОборудованиеИИнвентарь" id="112">
+							<DataPath>Объект.ОборудованиеИИнвентарь</DataPath>
+							<MultiLine>true</MultiLine>
+							<Height>4</Height>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОборудованиеИИнвентарьКонтекстноеМеню" id="113"/>
+							<ExtendedTooltip name="ОборудованиеИИнвентарьРасширеннаяПодсказка" id="114"/>
+						</InputField>
+						<InputField name="ТребованияКУпаковке" id="115">
+							<DataPath>Объект.ТребованияКУпаковке</DataPath>
+							<MultiLine>true</MultiLine>
+							<Height>4</Height>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТребованияКУпаковкеКонтекстноеМеню" id="116"/>
+							<ExtendedTooltip name="ТребованияКУпаковкеРасширеннаяПодсказка" id="117"/>
+						</InputField>
+						<InputField name="СрокИУсловияХранения" id="118">
+							<DataPath>Объект.СрокИУсловияХранения</DataPath>
+							<MultiLine>true</MultiLine>
+							<Height>4</Height>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СрокИУсловияХраненияКонтекстноеМеню" id="119"/>
+							<ExtendedTooltip name="СрокИУсловияХраненияРасширеннаяПодсказка" id="120"/>
+						</InputField>
+						<InputField name="УсловияТранспортировки" id="121">
+							<DataPath>Объект.УсловияТранспортировки</DataPath>
+							<MultiLine>true</MultiLine>
+							<Height>4</Height>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="УсловияТранспортировкиКонтекстноеМеню" id="122"/>
+							<ExtendedTooltip name="УсловияТранспортировкиРасширеннаяПодсказка" id="123"/>
+						</InputField>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ТехнологическаяКарта</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

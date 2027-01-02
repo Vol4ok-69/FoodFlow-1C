@@ -143,6 +143,8 @@
 			<Subsystem>Меню</Subsystem>
 			<Subsystem>Курьеры</Subsystem>
 			<Subsystem>Отчеты</Subsystem>
+			<Subsystem>Ингредиенты</Subsystem>
+			<Subsystem>Техкарты</Subsystem>
 			<Role>Администратор</Role>
 			<Role>Менеджер</Role>
 			<Role>Диспетчер</Role>
@@ -152,10 +154,14 @@
 			<Catalog>Блюда</Catalog>
 			<Catalog>Клиенты</Catalog>
 			<Catalog>Курьеры</Catalog>
+			<Catalog>ЕдиницыИзмерения</Catalog>
+			<Catalog>Ингредиенты</Catalog>
 			<Document>Заказы</Document>
+			<Document>ТехнологическаяКарта</Document>
 			<Enum>ТипыТранспорта</Enum>
 			<Enum>СтатусыДоступностиКурьеров</Enum>
 			<Enum>СтатусыЗаказа</Enum>
+			<Enum>СтатусыТК</Enum>
 			<Report>ОтчетПоЗаказамЗаПериод</Report>
 			<Report>ОтчетПоРесторанам</Report>
 			<Report>ОтчетПоКурьерам</Report>
