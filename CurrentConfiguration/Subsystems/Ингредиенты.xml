@@ -17,6 +17,7 @@
 			<Content>
 				<xr:Item xsi:type="xr:MDObjectRef">Catalog.Ингредиенты</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Catalog.ЕдиницыИзмерения</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.ЗапрещенныеИнгредиенты</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

@@ -1,0 +1,202 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.7">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаШапка" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаШапкаЛево" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Левая колонка</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаШапкаЛевоРасширеннаяПодсказка" id="4"/>
+					<ChildItems>
+						<InputField name="Номер" id="5">
+							<DataPath>Объект.Number</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НомерКонтекстноеМеню" id="6"/>
+							<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="7"/>
+						</InputField>
+						<InputField name="Дата" id="8">
+							<DataPath>Объект.Date</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаКонтекстноеМеню" id="9"/>
+							<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="10"/>
+						</InputField>
+						<InputField name="Ресторан" id="11">
+							<DataPath>Объект.Ресторан</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="РесторанКонтекстноеМеню" id="12"/>
+							<ExtendedTooltip name="РесторанРасширеннаяПодсказка" id="13"/>
+							<Events>
+								<Event name="OnChange">РесторанПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ТипМеню" id="14">
+							<DataPath>Объект.ТипМеню</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТипМенюКонтекстноеМеню" id="15"/>
+							<ExtendedTooltip name="ТипМенюРасширеннаяПодсказка" id="16"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаШапкаПраво" id="20">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Правая колонка</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаШапкаПравоРасширеннаяПодсказка" id="21"/>
+					<ChildItems>
+						<InputField name="ДатаНачала" id="22">
+							<DataPath>Объект.ДатаНачала</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаНачалаКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="ДатаНачалаРасширеннаяПодсказка" id="24"/>
+						</InputField>
+						<InputField name="ДатаОкончания" id="25">
+							<DataPath>Объект.ДатаОкончания</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаОкончанияКонтекстноеМеню" id="26"/>
+							<ExtendedTooltip name="ДатаОкончанияРасширеннаяПодсказка" id="27"/>
+						</InputField>
+						<InputField name="Статус" id="28">
+							<DataPath>Объект.Статус</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СтатусКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="30"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Блюда" id="40">
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.Блюда</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="БлюдаКонтекстноеМеню" id="41"/>
+			<AutoCommandBar name="БлюдаКоманднаяПанель" id="42"/>
+			<ExtendedTooltip name="БлюдаРасширеннаяПодсказка" id="43"/>
+			<SearchStringAddition name="БлюдаСтрокаПоиска" id="44">
+				<AdditionSource>
+					<Item>Блюда</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="БлюдаСтрокаПоискаКонтекстноеМеню" id="45"/>
+				<ExtendedTooltip name="БлюдаСтрокаПоискаРасширеннаяПодсказка" id="46"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="БлюдаСостояниеПросмотра" id="47">
+				<AdditionSource>
+					<Item>Блюда</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="БлюдаСостояниеПросмотраКонтекстноеМеню" id="48"/>
+				<ExtendedTooltip name="БлюдаСостояниеПросмотраРасширеннаяПодсказка" id="49"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="БлюдаУправлениеПоиском" id="50">
+				<AdditionSource>
+					<Item>Блюда</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="БлюдаУправлениеПоискомКонтекстноеМеню" id="51"/>
+				<ExtendedTooltip name="БлюдаУправлениеПоискомРасширеннаяПодсказка" id="52"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="OnStartEdit">БлюдаПриНачалеРедактирования</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="БлюдаНомерСтроки" id="53">
+					<DataPath>Объект.Блюда.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="БлюдаНомерСтрокиКонтекстноеМеню" id="54"/>
+					<ExtendedTooltip name="БлюдаНомерСтрокиРасширеннаяПодсказка" id="55"/>
+				</LabelField>
+				<InputField name="БлюдаБлюдо" id="56">
+					<DataPath>Объект.Блюда.Блюдо</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="БлюдаБлюдоКонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="БлюдаБлюдоРасширеннаяПодсказка" id="58"/>
+					<Events>
+						<Event name="OnChange">БлюдаБлюдоПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="БлюдаКатегория" id="59">
+					<DataPath>Объект.Блюда.Категория</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="БлюдаКатегорияКонтекстноеМеню" id="60"/>
+					<ExtendedTooltip name="БлюдаКатегорияРасширеннаяПодсказка" id="61"/>
+				</InputField>
+				<CheckBoxField name="БлюдаВключено" id="62">
+					<DataPath>Объект.Блюда.Включено</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="БлюдаВключеноКонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="БлюдаВключеноРасширеннаяПодсказка" id="64"/>
+				</CheckBoxField>
+				<InputField name="БлюдаВремяНачала" id="65">
+					<DataPath>Объект.Блюда.ВремяНачала</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="БлюдаВремяНачалаКонтекстноеМеню" id="66"/>
+					<ExtendedTooltip name="БлюдаВремяНачалаРасширеннаяПодсказка" id="67"/>
+				</InputField>
+				<InputField name="БлюдаВремяОкончания" id="68">
+					<DataPath>Объект.Блюда.ВремяОкончания</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="БлюдаВремяОкончанияКонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="БлюдаВремяОкончанияРасширеннаяПодсказка" id="70"/>
+				</InputField>
+				<InputField name="БлюдаМаксСрокРеализацииЧасы" id="71">
+					<DataPath>Объект.Блюда.МаксСрокРеализацииЧасы</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="БлюдаМаксСрокРеализацииЧасыКонтекстноеМеню" id="72"/>
+					<ExtendedTooltip name="БлюдаМаксСрокРеализацииЧасыРасширеннаяПодсказка" id="73"/>
+				</InputField>
+				<InputField name="БлюдаПриоритет" id="74">
+					<DataPath>Объект.Блюда.Приоритет</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="БлюдаПриоритетКонтекстноеМеню" id="75"/>
+					<ExtendedTooltip name="БлюдаПриоритетРасширеннаяПодсказка" id="76"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ПланМеню</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

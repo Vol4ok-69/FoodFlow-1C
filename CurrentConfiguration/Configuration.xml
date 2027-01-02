@@ -145,6 +145,8 @@
 			<Subsystem>Отчеты</Subsystem>
 			<Subsystem>Ингредиенты</Subsystem>
 			<Subsystem>Техкарты</Subsystem>
+			<Subsystem>ПланированиеМеню</Subsystem>
+			<Subsystem>МенюРесторана</Subsystem>
 			<Role>Администратор</Role>
 			<Role>Менеджер</Role>
 			<Role>Диспетчер</Role>
@@ -158,10 +160,13 @@
 			<Catalog>Ингредиенты</Catalog>
 			<Document>Заказы</Document>
 			<Document>ТехнологическаяКарта</Document>
+			<Document>ПланМеню</Document>
 			<Enum>ТипыТранспорта</Enum>
 			<Enum>СтатусыДоступностиКурьеров</Enum>
 			<Enum>СтатусыЗаказа</Enum>
 			<Enum>СтатусыТК</Enum>
+			<Enum>ТипыМеню</Enum>
+			<Enum>СтатусыПланаМеню</Enum>
 			<Report>ОтчетПоЗаказамЗаПериод</Report>
 			<Report>ОтчетПоРесторанам</Report>
 			<Report>ОтчетПоКурьерам</Report>
@@ -171,6 +176,8 @@
 			<DataProcessor>АРМДиспетчера</DataProcessor>
 			<DataProcessor>ГенераторТестовыхДанных</DataProcessor>
 			<DataProcessor>ДашбордРуководителя</DataProcessor>
+			<InformationRegister>ЗапрещенныеИнгредиенты</InformationRegister>
+			<InformationRegister>ОпубликованноеМеню</InformationRegister>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>
