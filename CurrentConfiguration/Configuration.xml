@@ -164,6 +164,7 @@
 			<Report>СравнениеПериодовПоРесторанам</Report>
 			<DataProcessor>АРМДиспетчера</DataProcessor>
 			<DataProcessor>ГенераторТестовыхДанных</DataProcessor>
+			<DataProcessor>ДашбордРуководителя</DataProcessor>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>

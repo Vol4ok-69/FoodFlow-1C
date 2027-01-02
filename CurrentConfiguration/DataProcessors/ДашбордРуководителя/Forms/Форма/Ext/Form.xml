@@ -1,0 +1,902 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:ch="http://v8.1c.ru/8.2/data/chart" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.7">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОбновить" id="1">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.Обновить</CommandName>
+				<ExtendedTooltip name="ФормаОбновитьРасширеннаяПодсказка" id="2"/>
+			</Button>
+			<Button name="ФормаСброситьФильтры" id="3">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СброситьФильтры</CommandName>
+				<ExtendedTooltip name="ФормаСброситьФильтрыРасширеннаяПодсказка" id="4"/>
+			</Button>
+			<Button name="ФормаСписокЗаказов" id="5">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СписокЗаказов</CommandName>
+				<ExtendedTooltip name="ФормаСписокЗаказовРасширеннаяПодсказка" id="6"/>
+			</Button>
+			<Button name="ФормаСравнениеПериодов" id="7">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СравнениеПериодов</CommandName>
+				<ExtendedTooltip name="ФормаСравнениеПериодовРасширеннаяПодсказка" id="8"/>
+			</Button>
+			<Button name="ФормаАнализВремениДоставки" id="9">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.АнализВремениДоставки</CommandName>
+				<ExtendedTooltip name="ФормаАнализВремениДоставкиРасширеннаяПодсказка" id="10"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаФильтры" id="20">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фильтры</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаФильтрыРасширеннаяПодсказка" id="21"/>
+			<ChildItems>
+				<InputField name="ДатаНачала" id="22">
+					<DataPath>ДатаНачала</DataPath>
+					<ContextMenu name="ДатаНачалаКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ДатаНачалаРасширеннаяПодсказка" id="24"/>
+					<Events>
+						<Event name="OnChange">ОтборПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ДатаОкончания" id="25">
+					<DataPath>ДатаОкончания</DataPath>
+					<ContextMenu name="ДатаОкончанияКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="ДатаОкончанияРасширеннаяПодсказка" id="27"/>
+					<Events>
+						<Event name="OnChange">ОтборПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ОтборРесторан" id="28">
+					<DataPath>ОтборРесторан</DataPath>
+					<ClearButton>true</ClearButton>
+					<ContextMenu name="ОтборРесторанКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ОтборРесторанРасширеннаяПодсказка" id="30"/>
+					<Events>
+						<Event name="OnChange">ОтборПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ОтборКурьер" id="31">
+					<DataPath>ОтборКурьер</DataPath>
+					<ClearButton>true</ClearButton>
+					<ContextMenu name="ОтборКурьерКонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="ОтборКурьерРасширеннаяПодсказка" id="33"/>
+					<Events>
+						<Event name="OnChange">ОтборПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаKPI" id="40">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ключевые показатели</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаKPIРасширеннаяПодсказка" id="41"/>
+			<ChildItems>
+				<UsualGroup name="КарточкаВсегоЗаказов" id="42">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Всего заказов</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>StrongSeparation</Representation>
+					<ShowTitle>true</ShowTitle>
+					<ExtendedTooltip name="КарточкаВсегоЗаказовРасширеннаяПодсказка" id="43"/>
+					<ChildItems>
+						<LabelField name="KPIКоличествоЗаказов" id="44">
+							<DataPath>KPIКоличествоЗаказов</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Font ref="style:NormalTextFont" height="18" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<ContextMenu name="KPIКоличествоЗаказовКонтекстноеМеню" id="45"/>
+							<ExtendedTooltip name="KPIКоличествоЗаказовРасширеннаяПодсказка" id="46"/>
+						</LabelField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="КарточкаОбщаяВыручка" id="47">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Общая выручка</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>StrongSeparation</Representation>
+					<ShowTitle>true</ShowTitle>
+					<ExtendedTooltip name="КарточкаОбщаяВыручкаРасширеннаяПодсказка" id="48"/>
+					<ChildItems>
+						<LabelField name="KPIОбщаяВыручка" id="49">
+							<DataPath>KPIОбщаяВыручка</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Font ref="style:NormalTextFont" height="18" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<ContextMenu name="KPIОбщаяВыручкаКонтекстноеМеню" id="50"/>
+							<ExtendedTooltip name="KPIОбщаяВыручкаРасширеннаяПодсказка" id="51"/>
+						</LabelField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="КарточкаСреднийЧек" id="52">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Средний чек</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>StrongSeparation</Representation>
+					<ShowTitle>true</ShowTitle>
+					<ExtendedTooltip name="КарточкаСреднийЧекРасширеннаяПодсказка" id="53"/>
+					<ChildItems>
+						<LabelField name="KPIСреднийЧек" id="54">
+							<DataPath>KPIСреднийЧек</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Font ref="style:NormalTextFont" height="18" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<ContextMenu name="KPIСреднийЧекКонтекстноеМеню" id="55"/>
+							<ExtendedTooltip name="KPIСреднийЧекРасширеннаяПодсказка" id="56"/>
+						</LabelField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="КарточкаСреднееВремя" id="57">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Среднее время доставки</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>StrongSeparation</Representation>
+					<ShowTitle>true</ShowTitle>
+					<ExtendedTooltip name="КарточкаСреднееВремяРасширеннаяПодсказка" id="58"/>
+					<ChildItems>
+						<LabelField name="KPIСреднееВремяДоставки" id="59">
+							<DataPath>KPIСреднееВремяДоставки</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Font ref="style:NormalTextFont" height="18" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<ContextMenu name="KPIСреднееВремяДоставкиКонтекстноеМеню" id="60"/>
+							<ExtendedTooltip name="KPIСреднееВремяДоставкиРасширеннаяПодсказка" id="61"/>
+						</LabelField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаРядДинамика" id="70">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Динамика по дням</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаРядДинамикаРасширеннаяПодсказка" id="71"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаЗаказовПоДням" id="72">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество заказов по дням</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>StrongSeparation</Representation>
+					<ShowTitle>true</ShowTitle>
+					<ExtendedTooltip name="ГруппаЗаказовПоДнямРасширеннаяПодсказка" id="73"/>
+					<ChildItems>
+						<ChartField name="ДиаграммаЗаказовПоДням" id="74">
+							<DataPath>ДиаграммаЗаказовПоДням</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<Width>45</Width>
+							<Height>11</Height>
+							<ContextMenu name="ДиаграммаЗаказовПоДнямКонтекстноеМеню" id="75"/>
+							<ExtendedTooltip name="ДиаграммаЗаказовПоДнямРасширеннаяПодсказка" id="76"/>
+						</ChartField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаВыручкиПоДням" id="77">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выручка по дням, ₽</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>StrongSeparation</Representation>
+					<ShowTitle>true</ShowTitle>
+					<ExtendedTooltip name="ГруппаВыручкиПоДнямРасширеннаяПодсказка" id="78"/>
+					<ChildItems>
+						<ChartField name="ДиаграммаВыручкиПоДням" id="79">
+							<DataPath>ДиаграммаВыручкиПоДням</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<Width>45</Width>
+							<Height>11</Height>
+							<ContextMenu name="ДиаграммаВыручкиПоДнямКонтекстноеМеню" id="80"/>
+							<ExtendedTooltip name="ДиаграммаВыручкиПоДнямРасширеннаяПодсказка" id="81"/>
+						</ChartField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаРядСтатусыКурьеры" id="90">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статусы и загрузка курьеров</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаРядСтатусыКурьерыРасширеннаяПодсказка" id="91"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаСтатусыЗаказов" id="92">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Распределение заказов по статусам</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>StrongSeparation</Representation>
+					<ShowTitle>true</ShowTitle>
+					<ExtendedTooltip name="ГруппаСтатусыЗаказовРасширеннаяПодсказка" id="93"/>
+					<ChildItems>
+						<ChartField name="ДиаграммаСтатусов" id="94">
+							<DataPath>ДиаграммаСтатусов</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<Width>45</Width>
+							<Height>11</Height>
+							<ContextMenu name="ДиаграммаСтатусовКонтекстноеМеню" id="95"/>
+							<ExtendedTooltip name="ДиаграммаСтатусовРасширеннаяПодсказка" id="96"/>
+						</ChartField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаЗагрузкаКурьеров" id="97">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Загрузка курьеров</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>StrongSeparation</Representation>
+					<ShowTitle>true</ShowTitle>
+					<ExtendedTooltip name="ГруппаЗагрузкаКурьеровРасширеннаяПодсказка" id="98"/>
+					<ChildItems>
+						<ChartField name="ДиаграммаЗагрузкиКурьеров" id="99">
+							<DataPath>ДиаграммаЗагрузкиКурьеров</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<Width>45</Width>
+							<Height>11</Height>
+							<ContextMenu name="ДиаграммаЗагрузкиКурьеровКонтекстноеМеню" id="100"/>
+							<ExtendedTooltip name="ДиаграммаЗагрузкиКурьеровРасширеннаяПодсказка" id="101"/>
+						</ChartField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаРядТопы" id="110">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Топы ресторанов и блюд</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаРядТопыРасширеннаяПодсказка" id="111"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаТопРесторанов" id="112">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Топ 5 ресторанов</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>StrongSeparation</Representation>
+					<ShowTitle>true</ShowTitle>
+					<ExtendedTooltip name="ГруппаТопРесторановРасширеннаяПодсказка" id="113"/>
+					<ChildItems>
+						<Table name="ТопРесторанов" id="120">
+							<Representation>List</Representation>
+							<CommandBarLocation>None</CommandBarLocation>
+							<TitleLocation>None</TitleLocation>
+							<ReadOnly>true</ReadOnly>
+							<HeightInTableRows>6</HeightInTableRows>
+							<RowFilter xsi:nil="true"/>
+							<DataPath>ТопРесторанов</DataPath>
+							<ContextMenu name="ТопРесторановКонтекстноеМеню" id="121"/>
+							<AutoCommandBar name="ТопРесторановКоманднаяПанель" id="122">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ТопРесторановРасширеннаяПодсказка" id="123"/>
+							<SearchStringAddition name="ТопРесторановСтрокаПоиска" id="124">
+								<AdditionSource>
+									<Item>ТопРесторанов</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТопРесторановСтрокаПоискаКонтекстноеМеню" id="125"/>
+								<ExtendedTooltip name="ТопРесторановСтрокаПоискаРасширеннаяПодсказка" id="126"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ТопРесторановСостояниеПросмотра" id="127">
+								<AdditionSource>
+									<Item>ТопРесторанов</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТопРесторановСостояниеПросмотраКонтекстноеМеню" id="128"/>
+								<ExtendedTooltip name="ТопРесторановСостояниеПросмотраРасширеннаяПодсказка" id="129"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ТопРесторановУправлениеПоиском" id="130">
+								<AdditionSource>
+									<Item>ТопРесторанов</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ТопРесторановУправлениеПоискомКонтекстноеМеню" id="131"/>
+								<ExtendedTooltip name="ТопРесторановУправлениеПоискомРасширеннаяПодсказка" id="132"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ТопРесторановРесторан" id="133">
+									<DataPath>ТопРесторанов.Ресторан</DataPath>
+									<ContextMenu name="ТопРесторановРесторанКонтекстноеМеню" id="134"/>
+									<ExtendedTooltip name="ТопРесторановРесторанРасширеннаяПодсказка" id="135"/>
+								</LabelField>
+								<LabelField name="ТопРесторановКоличествоЗаказов" id="136">
+									<DataPath>ТопРесторанов.КоличествоЗаказов</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Заказов</v8:content>
+										</v8:item>
+									</Title>
+									<Format>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧН=0</v8:content>
+										</v8:item>
+									</Format>
+									<ContextMenu name="ТопРесторановКоличествоЗаказовКонтекстноеМеню" id="137"/>
+									<ExtendedTooltip name="ТопРесторановКоличествоЗаказовРасширеннаяПодсказка" id="138"/>
+								</LabelField>
+								<LabelField name="ТопРесторановВыручка" id="139">
+									<DataPath>ТопРесторанов.Выручка</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Выручка, ₽</v8:content>
+										</v8:item>
+									</Title>
+									<Format>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧДЦ=2; ЧН=0.00</v8:content>
+										</v8:item>
+									</Format>
+									<ContextMenu name="ТопРесторановВыручкаКонтекстноеМеню" id="140"/>
+									<ExtendedTooltip name="ТопРесторановВыручкаРасширеннаяПодсказка" id="141"/>
+								</LabelField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаТопБлюд" id="150">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Топ 10 популярных блюд</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>StrongSeparation</Representation>
+					<ShowTitle>true</ShowTitle>
+					<ExtendedTooltip name="ГруппаТопБлюдРасширеннаяПодсказка" id="151"/>
+					<ChildItems>
+						<Table name="ТопБлюд" id="160">
+							<Representation>List</Representation>
+							<CommandBarLocation>None</CommandBarLocation>
+							<TitleLocation>None</TitleLocation>
+							<ReadOnly>true</ReadOnly>
+							<HeightInTableRows>6</HeightInTableRows>
+							<RowFilter xsi:nil="true"/>
+							<DataPath>ТопБлюд</DataPath>
+							<ContextMenu name="ТопБлюдКонтекстноеМеню" id="161"/>
+							<AutoCommandBar name="ТопБлюдКоманднаяПанель" id="162">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ТопБлюдРасширеннаяПодсказка" id="163"/>
+							<SearchStringAddition name="ТопБлюдСтрокаПоиска" id="164">
+								<AdditionSource>
+									<Item>ТопБлюд</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТопБлюдСтрокаПоискаКонтекстноеМеню" id="165"/>
+								<ExtendedTooltip name="ТопБлюдСтрокаПоискаРасширеннаяПодсказка" id="166"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ТопБлюдСостояниеПросмотра" id="167">
+								<AdditionSource>
+									<Item>ТопБлюд</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТопБлюдСостояниеПросмотраКонтекстноеМеню" id="168"/>
+								<ExtendedTooltip name="ТопБлюдСостояниеПросмотраРасширеннаяПодсказка" id="169"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ТопБлюдУправлениеПоиском" id="170">
+								<AdditionSource>
+									<Item>ТопБлюд</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ТопБлюдУправлениеПоискомКонтекстноеМеню" id="171"/>
+								<ExtendedTooltip name="ТопБлюдУправлениеПоискомРасширеннаяПодсказка" id="172"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ТопБлюдБлюдо" id="173">
+									<DataPath>ТопБлюд.Блюдо</DataPath>
+									<ContextMenu name="ТопБлюдБлюдоКонтекстноеМеню" id="174"/>
+									<ExtendedTooltip name="ТопБлюдБлюдоРасширеннаяПодсказка" id="175"/>
+								</LabelField>
+								<LabelField name="ТопБлюдКоличествоЗаказов" id="176">
+									<DataPath>ТопБлюд.КоличествоЗаказов</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Заказов</v8:content>
+										</v8:item>
+									</Title>
+									<Format>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧН=0</v8:content>
+										</v8:item>
+									</Format>
+									<ContextMenu name="ТопБлюдКоличествоЗаказовКонтекстноеМеню" id="177"/>
+									<ExtendedTooltip name="ТопБлюдКоличествоЗаказовРасширеннаяПодсказка" id="178"/>
+								</LabelField>
+								<LabelField name="ТопБлюдКоличествоПорций" id="179">
+									<DataPath>ТопБлюд.КоличествоПорций</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Порций</v8:content>
+										</v8:item>
+									</Title>
+									<Format>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧН=0</v8:content>
+										</v8:item>
+									</Format>
+									<ContextMenu name="ТопБлюдКоличествоПорцийКонтекстноеМеню" id="180"/>
+									<ExtendedTooltip name="ТопБлюдКоличествоПорцийРасширеннаяПодсказка" id="181"/>
+								</LabelField>
+								<LabelField name="ТопБлюдВыручка" id="182">
+									<DataPath>ТопБлюд.Выручка</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Выручка, ₽</v8:content>
+										</v8:item>
+									</Title>
+									<Format>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧДЦ=2; ЧН=0.00</v8:content>
+										</v8:item>
+									</Format>
+									<ContextMenu name="ТопБлюдВыручкаКонтекстноеМеню" id="183"/>
+									<ExtendedTooltip name="ТопБлюдВыручкаРасширеннаяПодсказка" id="184"/>
+								</LabelField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ДашбордРуководителя</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ДатаНачала" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата начала</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДатаОкончания" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата окончания</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтборРесторан" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ресторан</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Рестораны</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтборКурьер" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Курьер</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Курьеры</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="KPIКоличествоЗаказов" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Всего заказов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="KPIОбщаяВыручка" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Общая выручка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="KPIСреднийЧек" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Средний чек</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="KPIСреднееВремяДоставки" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Среднее время доставки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДиаграммаЗаказовПоДням" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество заказов по дням</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>ch:Chart</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ДиаграммаВыручкиПоДням" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выручка по дням</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>ch:Chart</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ДиаграммаСтатусов" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Распределение заказов по статусам</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>ch:Chart</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ДиаграммаЗагрузкиКурьеров" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузка курьеров</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>ch:Chart</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТопРесторанов" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Топ 5 ресторанов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Ресторан" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ресторан</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Рестораны</v8:Type>
+					</Type>
+				</Column>
+				<Column name="КоличествоЗаказов" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заказов</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Выручка" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выручка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ТопБлюд" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Топ 10 популярных блюд</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Блюдо" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Блюдо</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Блюда</v8:Type>
+					</Type>
+				</Column>
+				<Column name="КоличествоЗаказов" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заказов</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоПорций" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Порций</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>3</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Выручка" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выручка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Обновить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить показатели, диаграммы и таблицы дашборда</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Обновить</Action>
+		</Command>
+		<Command name="СброситьФильтры" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сбросить фильтры</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вернуть текущий месяц, очистить фильтры и обновить дашборд</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СброситьФильтры</Action>
+		</Command>
+		<Command name="СписокЗаказов" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список заказов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть список заказов с учётом выбранных фильтров</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СписокЗаказов</Action>
+		</Command>
+		<Command name="СравнениеПериодов" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сравнение периодов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть отчёт сравнения выручки ресторанов за текущий и предыдущий периоды</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СравнениеПериодов</Action>
+		</Command>
+		<Command name="АнализВремениДоставки" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Анализ времени доставки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть отчёт распределения заказов по длительности доставки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>АнализВремениДоставки</Action>
+		</Command>
+	</Commands>
+</Form>
