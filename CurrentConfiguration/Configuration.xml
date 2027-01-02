@@ -176,6 +176,7 @@
 			<DataProcessor>АРМДиспетчера</DataProcessor>
 			<DataProcessor>ГенераторТестовыхДанных</DataProcessor>
 			<DataProcessor>ДашбордРуководителя</DataProcessor>
+			<DataProcessor>КалендарьПланированияМеню</DataProcessor>
 			<InformationRegister>ЗапрещенныеИнгредиенты</InformationRegister>
 			<InformationRegister>ОпубликованноеМеню</InformationRegister>
 		</ChildObjects>

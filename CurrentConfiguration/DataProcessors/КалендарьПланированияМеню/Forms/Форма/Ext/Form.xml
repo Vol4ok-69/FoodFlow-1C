@@ -1,0 +1,573 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.7">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаСоздатьПланМеню" id="1">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.СоздатьПланМеню</CommandName>
+				<ExtendedTooltip name="ФормаСоздатьПланМенюРасширеннаяПодсказка" id="2"/>
+			</Button>
+			<Button name="ФормаПредыдущийМесяц" id="3">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПредыдущийМесяц</CommandName>
+				<ExtendedTooltip name="ФормаПредыдущийМесяцРасширеннаяПодсказка" id="4"/>
+			</Button>
+			<Button name="ФормаТекущийМесяц" id="5">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ТекущийМесяц</CommandName>
+				<ExtendedTooltip name="ФормаТекущийМесяцРасширеннаяПодсказка" id="6"/>
+			</Button>
+			<Button name="ФормаСледующийМесяц" id="7">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СледующийМесяц</CommandName>
+				<ExtendedTooltip name="ФормаСледующийМесяцРасширеннаяПодсказка" id="8"/>
+			</Button>
+			<Button name="ФормаОбновить" id="9">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Обновить</CommandName>
+				<ExtendedTooltip name="ФормаОбновитьРасширеннаяПодсказка" id="10"/>
+			</Button>
+			<Button name="ФормаСброситьФильтры" id="11">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СброситьФильтры</CommandName>
+				<ExtendedTooltip name="ФормаСброситьФильтрыРасширеннаяПодсказка" id="12"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаФильтры" id="20">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фильтры и вид</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаФильтрыРасширеннаяПодсказка" id="21"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаФильтрыРяд1" id="90">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период и вид</v8:content>
+						</v8:item>
+					</Title>
+					<Group>AlwaysHorizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаФильтрыРяд1РасширеннаяПодсказка" id="91"/>
+					<ChildItems>
+						<RadioButtonField name="РежимОтображения" id="22">
+							<DataPath>РежимОтображения</DataPath>
+							<RadioButtonType>Tumbler</RadioButtonType>
+							<ContextMenu name="РежимОтображенияКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="РежимОтображенияРасширеннаяПодсказка" id="24"/>
+							<Events>
+								<Event name="OnChange">РежимОтображенияПриИзменении</Event>
+							</Events>
+						</RadioButtonField>
+						<InputField name="ПериодМесяц" id="25">
+							<DataPath>ПериодМесяц</DataPath>
+							<Width>14</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Format>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ДФ='ММММ гггг'</v8:content>
+								</v8:item>
+							</Format>
+							<ContextMenu name="ПериодМесяцКонтекстноеМеню" id="26"/>
+							<ExtendedTooltip name="ПериодМесяцРасширеннаяПодсказка" id="27"/>
+							<Events>
+								<Event name="OnChange">ОтборПриИзменении</Event>
+							</Events>
+						</InputField>
+						<CheckBoxField name="ТолькоЗаМесяц" id="37">
+							<DataPath>ТолькоЗаМесяц</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ТолькоЗаМесяцКонтекстноеМеню" id="38"/>
+							<ExtendedTooltip name="ТолькоЗаМесяцРасширеннаяПодсказка" id="39"/>
+							<Events>
+								<Event name="OnChange">ОтборПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаФильтрыРяд2" id="92">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отборы</v8:content>
+						</v8:item>
+					</Title>
+					<Group>AlwaysHorizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаФильтрыРяд2РасширеннаяПодсказка" id="93"/>
+					<ChildItems>
+						<InputField name="ОтборРесторан" id="28">
+							<DataPath>ОтборРесторан</DataPath>
+							<Width>22</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ОтборРесторанКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="ОтборРесторанРасширеннаяПодсказка" id="30"/>
+							<Events>
+								<Event name="OnChange">ОтборПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ОтборТипМеню" id="31">
+							<DataPath>ОтборТипМеню</DataPath>
+							<Width>16</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ОтборТипМенюКонтекстноеМеню" id="32"/>
+							<ExtendedTooltip name="ОтборТипМенюРасширеннаяПодсказка" id="33"/>
+							<Events>
+								<Event name="OnChange">ОтборПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ОтборСтатус" id="34">
+							<DataPath>ОтборСтатус</DataPath>
+							<Width>16</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ОтборСтатусКонтекстноеМеню" id="35"/>
+							<ExtendedTooltip name="ОтборСтатусРасширеннаяПодсказка" id="36"/>
+							<Events>
+								<Event name="OnChange">ОтборПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="ГруппаПредставления" id="40">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Представления</v8:content>
+				</v8:item>
+			</Title>
+			<PagesRepresentation>None</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаПредставленияРасширеннаяПодсказка" id="41"/>
+			<ChildItems>
+				<Page name="СтраницаКалендарь" id="42">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Календарь</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="СтраницаКалендарьРасширеннаяПодсказка" id="43"/>
+					<ChildItems>
+						<SpreadSheetDocumentField name="ПолеКалендаря" id="44">
+							<DataPath>Календарь</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<TitleLocation>None</TitleLocation>
+							<VerticalStretch>true</VerticalStretch>
+							<HorizontalStretch>true</HorizontalStretch>
+							<ContextMenu name="ПолеКалендаряКонтекстноеМеню" id="45"/>
+							<ExtendedTooltip name="ПолеКалендаряРасширеннаяПодсказка" id="46"/>
+							<Events>
+								<Event name="Selection">ПолеКалендаряВыбор</Event>
+								<Event name="DetailProcessing">ПолеКалендаряОбработкаРасшифровки</Event>
+							</Events>
+						</SpreadSheetDocumentField>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаСписок" id="50">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Список</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="СтраницаСписокРасширеннаяПодсказка" id="51"/>
+					<ChildItems>
+						<Table name="СписокПланов" id="52">
+							<Representation>List</Representation>
+							<TitleLocation>None</TitleLocation>
+							<ReadOnly>true</ReadOnly>
+							<RowFilter xsi:nil="true"/>
+							<DataPath>СписокПланов</DataPath>
+							<ContextMenu name="СписокПлановКонтекстноеМеню" id="53"/>
+							<AutoCommandBar name="СписокПлановКоманднаяПанель" id="54">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="СписокПлановРасширеннаяПодсказка" id="55"/>
+							<SearchStringAddition name="СписокПлановСтрокаПоиска" id="56">
+								<AdditionSource>
+									<Item>СписокПланов</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокПлановСтрокаПоискаКонтекстноеМеню" id="57"/>
+								<ExtendedTooltip name="СписокПлановСтрокаПоискаРасширеннаяПодсказка" id="58"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СписокПлановСостояниеПросмотра" id="59">
+								<AdditionSource>
+									<Item>СписокПланов</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокПлановСостояниеПросмотраКонтекстноеМеню" id="60"/>
+								<ExtendedTooltip name="СписокПлановСостояниеПросмотраРасширеннаяПодсказка" id="61"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СписокПлановУправлениеПоиском" id="62">
+								<AdditionSource>
+									<Item>СписокПланов</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокПлановУправлениеПоискомКонтекстноеМеню" id="63"/>
+								<ExtendedTooltip name="СписокПлановУправлениеПоискомРасширеннаяПодсказка" id="64"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="Selection">СписокПлановВыбор</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="СписокПлановПланМеню" id="65">
+									<DataPath>СписокПланов.ПланМеню</DataPath>
+									<ContextMenu name="СписокПлановПланМенюКонтекстноеМеню" id="66"/>
+									<ExtendedTooltip name="СписокПлановПланМенюРасширеннаяПодсказка" id="67"/>
+								</LabelField>
+								<LabelField name="СписокПлановРесторан" id="68">
+									<DataPath>СписокПланов.Ресторан</DataPath>
+									<ContextMenu name="СписокПлановРесторанКонтекстноеМеню" id="69"/>
+									<ExtendedTooltip name="СписокПлановРесторанРасширеннаяПодсказка" id="70"/>
+								</LabelField>
+								<LabelField name="СписокПлановТипМеню" id="71">
+									<DataPath>СписокПланов.ТипМеню</DataPath>
+									<ContextMenu name="СписокПлановТипМенюКонтекстноеМеню" id="72"/>
+									<ExtendedTooltip name="СписокПлановТипМенюРасширеннаяПодсказка" id="73"/>
+								</LabelField>
+								<LabelField name="СписокПлановДатаНачала" id="74">
+									<DataPath>СписокПланов.ДатаНачала</DataPath>
+									<ContextMenu name="СписокПлановДатаНачалаКонтекстноеМеню" id="75"/>
+									<ExtendedTooltip name="СписокПлановДатаНачалаРасширеннаяПодсказка" id="76"/>
+								</LabelField>
+								<LabelField name="СписокПлановДатаОкончания" id="77">
+									<DataPath>СписокПланов.ДатаОкончания</DataPath>
+									<ContextMenu name="СписокПлановДатаОкончанияКонтекстноеМеню" id="78"/>
+									<ExtendedTooltip name="СписокПлановДатаОкончанияРасширеннаяПодсказка" id="79"/>
+								</LabelField>
+								<LabelField name="СписокПлановСтатус" id="80">
+									<DataPath>СписокПланов.Статус</DataPath>
+									<ContextMenu name="СписокПлановСтатусКонтекстноеМеню" id="81"/>
+									<ExtendedTooltip name="СписокПлановСтатусРасширеннаяПодсказка" id="82"/>
+								</LabelField>
+								<LabelField name="СписокПлановКоличествоБлюд" id="83">
+									<DataPath>СписокПланов.КоличествоБлюд</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Блюд (вкл.)</v8:content>
+										</v8:item>
+									</Title>
+									<Format>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧН=0</v8:content>
+										</v8:item>
+									</Format>
+									<ContextMenu name="СписокПлановКоличествоБлюдКонтекстноеМеню" id="84"/>
+									<ExtendedTooltip name="СписокПлановКоличествоБлюдРасширеннаяПодсказка" id="85"/>
+								</LabelField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.КалендарьПланированияМеню</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="РежимОтображения" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>20</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПериодМесяц" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Месяц</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтборРесторан" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ресторан</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Рестораны</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтборТипМеню" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тип меню</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.ТипыМеню</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтборСтатус" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.СтатусыПланаМеню</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТолькоЗаМесяц" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Только за выбранный месяц</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Календарь" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Календарь</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>mxl:SpreadsheetDocument</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СписокПланов" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список планов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ПланМеню" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>План меню</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ПланМеню</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Ресторан" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ресторан</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Рестораны</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ТипМеню" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип меню</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ТипыМеню</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ДатаНачала" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата начала</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаОкончания" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата окончания</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Статус" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.СтатусыПланаМеню</v8:Type>
+					</Type>
+				</Column>
+				<Column name="КоличествоБлюд" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Блюд (вкл.)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>5</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СоздатьПланМеню" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать план меню</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать новый документ «План меню» на выбранный месяц</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьПланМеню</Action>
+		</Command>
+		<Command name="ПредыдущийМесяц" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>◀ Пред. месяц</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перейти на предыдущий месяц</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПредыдущийМесяц</Action>
+		</Command>
+		<Command name="ТекущийМесяц" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текущий месяц</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вернуться к текущему месяцу</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ТекущийМесяц</Action>
+		</Command>
+		<Command name="СледующийМесяц" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>След. месяц ▶</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перейти на следующий месяц</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СледующийМесяц</Action>
+		</Command>
+		<Command name="Обновить" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить календарь и список планов меню</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Обновить</Action>
+		</Command>
+		<Command name="СброситьФильтры" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сбросить фильтры</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сбросить фильтры и вернуться на текущий месяц</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СброситьФильтры</Action>
+		</Command>
+	</Commands>
+</Form>

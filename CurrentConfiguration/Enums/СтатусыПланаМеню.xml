@@ -50,6 +50,18 @@
 					<Comment/>
 				</Properties>
 			</EnumValue>
+			<EnumValue uuid="fb902d03-a5f3-431b-96c6-b663a85a2fda">
+				<Properties>
+					<Name>Утвержден</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Утверждён</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+				</Properties>
+			</EnumValue>
 			<EnumValue uuid="d179c829-e279-482d-a3f4-ab2317d30ddf">
 				<Properties>
 					<Name>Активен</Name>

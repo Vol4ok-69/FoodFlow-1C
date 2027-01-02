@@ -6,6 +6,7 @@
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
 		<UsualGroup name="ГруппаШапка" id="1">
@@ -132,6 +133,7 @@
 			</SearchControlAddition>
 			<Events>
 				<Event name="OnStartEdit">БлюдаПриНачалеРедактирования</Event>
+				<Event name="AfterDeleteRow">БлюдаПослеУдаления</Event>
 			</Events>
 			<ChildItems>
 				<LabelField name="БлюдаНомерСтроки" id="53">

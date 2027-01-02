@@ -40,11 +40,11 @@
 		<ChildObjects>
 			<EnumValue uuid="62d1ed9e-f6dd-4edb-b2dc-81bf5c9f5db4">
 				<Properties>
-					<Name>Основное</Name>
+					<Name>Базовое</Name>
 					<Synonym>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Основное</v8:content>
+							<v8:content>Базовое</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -62,25 +62,25 @@
 					<Comment/>
 				</Properties>
 			</EnumValue>
-			<EnumValue uuid="5944efde-69f5-4d21-ab3d-b90daa9b89fe">
+			<EnumValue uuid="d7a4e53c-6487-40ea-b65a-7f485f8e2af3">
 				<Properties>
-					<Name>Акционное</Name>
+					<Name>Тематическое</Name>
 					<Synonym>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Акционное</v8:content>
+							<v8:content>Тематическое</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
 				</Properties>
 			</EnumValue>
-			<EnumValue uuid="d7a4e53c-6487-40ea-b65a-7f485f8e2af3">
+			<EnumValue uuid="5944efde-69f5-4d21-ab3d-b90daa9b89fe">
 				<Properties>
-					<Name>Дневное</Name>
+					<Name>Промо</Name>
 					<Synonym>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Дневное</v8:content>
+							<v8:content>Промо</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>

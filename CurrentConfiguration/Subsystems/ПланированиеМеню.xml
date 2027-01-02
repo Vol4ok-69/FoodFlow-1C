@@ -16,6 +16,7 @@
 			<Picture/>
 			<Content>
 				<xr:Item xsi:type="xr:MDObjectRef">Document.ПланМеню</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.КалендарьПланированияМеню</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>
